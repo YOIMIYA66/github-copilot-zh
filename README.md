@@ -8,11 +8,11 @@
 
 零机器翻译、零外部 API、零生产依赖、绝不修改 `github.exe` 或安装目录文件；按 `Ctrl+C` 或正常重启即刻无损还原。
 
-[![Platform: Windows WebView2](https://img.shields.io/badge/Platform-Windows%20%C2%B7%20WebView2-0078D4?style=flat-square)](https://learn.microsoft.com/microsoft-edge/webview2/)
-[![Target: Copilot Desktop 1.4.2](https://img.shields.io/badge/Target-Copilot%20Desktop%201.4.2-1f232b?style=flat-square)](https://github.com/features/copilot)
-[![Runtime: Node 22+ & PS 7+](https://img.shields.io/badge/Runtime-Node.js%2022%2B%20%C2%B7%20PS%207%2B-059669?style=flat-square)](#快速开始)
-[![Status: Source Preview](https://img.shields.io/badge/Status-Source%20Preview-d97706?style=flat-square)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=flat-square)](LICENSE)
+[![Platform: Windows WebView2](docs/images/badges/platform-windows-webview2.svg)](https://learn.microsoft.com/microsoft-edge/webview2/)
+[![Target: Copilot Desktop 1.4.2](docs/images/badges/target-copilot-desktop-1-4-2.svg)](https://github.com/features/copilot)
+[![Runtime: Node 22+ & PS 7+](docs/images/badges/runtime-node-js-22-ps-7.svg)](#快速开始)
+[![Status: Source Preview](docs/images/badges/status-source-preview.svg)](CHANGELOG.md)
+[![License: MIT](docs/images/badges/license-mit.svg)](LICENSE)
 
 **简体中文** · [English](README.en.md)
 
