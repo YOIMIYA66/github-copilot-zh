@@ -4,7 +4,11 @@ import { JSDOM } from "jsdom";
 import { diagnosticAction, evaluateInjection, registerInjection, removeInjection } from "../src/injection.js";
 
 test("mock CDP installs and removes the overlay in a controlled page", async () => {
-  const dom = new JSDOM(`<body><main>Thinking</main><div id="portal-root">
+  const dom = new JSDOM(`<body><main>Thinking</main><div data-sidebar-live-width><div>
+    <div data-testid="sidebar-scroll-viewport"><div><nav><ul><li><button data-sidebar-nav-item="workflows"
+      data-command="navigation.automations" data-selected="false"><svg aria-hidden="true"></svg>
+      <span><span><span><span>Automations</span></span></span></span></button></li></ul></nav></div>
+    </div></div><div id="portal-root">
     <div role="dialog" data-settings-dialog-root><nav>
       <li id="nav-option-general"><button><span>General</span></button></li>
     </nav></div></div></body>`, {
@@ -22,13 +26,15 @@ test("mock CDP installs and removes the overlay in a controlled page", async () 
   const id = await registerInjection(cdp);
   assert.equal(await evaluateInjection(cdp), true);
   const deadline = Date.now() + 2000;
-  while (dom.window.document.querySelector("nav span").textContent === "General" && Date.now() < deadline) {
+  while (dom.window.document.querySelector("#nav-option-general span").textContent === "General" && Date.now() < deadline) {
     await new Promise(resolve => setTimeout(resolve, 0));
   }
-  assert.equal(dom.window.document.querySelector("nav span").textContent, "常规");
+  assert.equal(dom.window.document.querySelector("#nav-option-general span").textContent, "Общие");
+  assert.equal(dom.window.document.querySelector('[data-sidebar-nav-item="workflows"] span span span span').textContent, "自动化");
   assert.equal(dom.window.document.querySelector("main").textContent, "Thinking");
   await removeInjection(cdp, id);
-  assert.equal(dom.window.document.querySelector("nav span").textContent, "General");
+  assert.equal(dom.window.document.querySelector("#nav-option-general span").textContent, "General");
+  assert.equal(dom.window.document.querySelector('[data-sidebar-nav-item="workflows"] span span span span').textContent, "Automations");
   assert.deepEqual(commands, ["Page.enable", "Page.addScriptToEvaluateOnNewDocument", "Runtime.evaluate",
     "Page.removeScriptToEvaluateOnNewDocument", "Runtime.evaluate"]);
   dom.window.close();
@@ -72,7 +78,7 @@ test("diagnostic mode exposes only bounded counters and restores the page", asyn
   for (let i = 0; i < 100; i++) {
     status = await diagnosticAction(cdp, "status");
     if (status.stats.unmatchedFixedNodes > 0 &&
-        dom.window.document.querySelectorAll("h3")[1].textContent === "WSL 主机") break;
+        dom.window.document.querySelectorAll("h3")[1].textContent === "Узлы WSL") break;
     await new Promise(resolve => setTimeout(resolve, 5));
   }
   assert.equal(status.measure, true);
@@ -80,7 +86,7 @@ test("diagnostic mode exposes only bounded counters and restores the page", asyn
   assert.ok(status.stats.batchMs.length <= 512);
   assert.ok(status.stats.callbackMs.length <= 512);
   assert.doesNotMatch(JSON.stringify(status), /Private conversation|private value|Unmatched fixed label/);
-  assert.equal(dom.window.document.querySelectorAll("h3")[1].textContent, "WSL 主机");
+  assert.equal(dom.window.document.querySelectorAll("h3")[1].textContent, "Узлы WSL");
   await assert.rejects(diagnosticAction(cdp, "install"), /already active/);
   assert.deepEqual(await diagnosticAction(cdp, "stop"), { stopped: true });
   assert.equal(dom.window.document.querySelectorAll("h3")[1].textContent, "WSL hosts");
@@ -95,12 +101,12 @@ test("diagnostics refuse to replace or stop a non-diagnostic overlay", async () 
     return { result: { value: dom.window.eval(params.expression) } };
   } };
   await evaluateInjection(cdp);
-  for (let i = 0; i < 100 && dom.window.document.querySelector("span").textContent !== "常规"; i++) {
+  for (let i = 0; i < 100 && dom.window.document.querySelector("span").textContent !== "Общие"; i++) {
     await new Promise(resolve => setTimeout(resolve, 5));
   }
   await assert.rejects(diagnosticAction(cdp, "install"), /already active/);
   await assert.rejects(diagnosticAction(cdp, "stop"), /No diagnostic overlay/);
-  assert.equal(dom.window.document.querySelector("span").textContent, "常规");
+  assert.equal(dom.window.document.querySelector("span").textContent, "Общие");
   await removeInjection(cdp);
   assert.equal(dom.window.document.querySelector("span").textContent, "General");
   dom.window.close();

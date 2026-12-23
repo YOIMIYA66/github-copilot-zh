@@ -1,4 +1,6 @@
 export function startSettingsTranslation(document, dictionary, options = {}) {
+  const settingsDictionary = options.settingsDictionary ?? dictionary;
+  const settingsText = (key, fallback = dictionary[key]) => options.settingsDictionary?.[key] ?? fallback;
   const portal = document.getElementById("portal-root");
   if (!portal) throw new Error("Copilot portal root was not found");
   const navPages = new Set([
@@ -341,39 +343,51 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     { section: "project-repository-configuration", tag: "P", parents: ["P", "P", "CODE", "P", "P"],
       original: ["Add a", " ", ".worktreeinclude", " ",
         "file to the repo root to auto-copy gitignored files into new worktrees."],
-      translated: ["在仓库根目录添加", " ", ".worktreeinclude", " ",
-        "文件，以自动将被 gitignore 忽略的文件复制到新工作树。"] },
+      translated: [settingsText("Add a", "在仓库根目录添加"), " ", ".worktreeinclude", " ",
+        settingsText("file to the repo root to auto-copy gitignored files into new worktrees.",
+          "文件，以自动将被 gitignore 忽略的文件复制到新工作树。")] },
     { section: "project-sandbox-policy", tag: "LI", parents: ["LI", "LI", "LI", "LI", "LI"],
       original: ["Network:", " ", "Internet allowed", " · ", "Local network allowed"],
-      translated: ["网络：", "", "允许访问互联网", " · ", "允许访问本地网络"] },
+      translated: [settingsText("Network:", "网络："), "", settingsText("Internet allowed", "允许访问互联网"),
+        " · ", settingsText("Local network allowed", "允许访问本地网络")] },
     { section: "project-sandbox-policy", tag: "LI", parents: ["LI", "LI", "LI", "LI", "LI", "LI", "LI"],
       original: ["Credentials: Git", " ", "allowed", " · ", "GitHub CLI", " ", "allowed"],
-      translated: ["凭据：", "", "允许使用 Git", " · ", "允许使用 GitHub CLI", "", ""] },
+      translated: [settingsText("Credentials: Git", "凭据："), "", settingsText("Git credentials allowed", "允许使用 Git"),
+        " · ", settingsText("GitHub CLI credentials allowed", "允许使用 GitHub CLI"), "", ""] },
     { section: "general-tray-menu", tag: "P", parents: ["P", "P", "P"],
       original: ["Show the GitHub Copilot icon in the ", "system tray", "."],
-      translated: ["在", "系统托盘", "中显示 GitHub Copilot 图标。"] },
+      translated: [settingsText("Show the GitHub Copilot icon in the ", "在"),
+        settingsText("system tray", "系统托盘"), "中显示 GitHub Copilot 图标。"] },
     { section: "sessions-auto-approve", tag: "P", parents: ["SPAN", "SPAN", "CODE", "SPAN", "SPAN"],
       original: ["Choose when new local sessions ask before running tools. Once a session has started,", " ",
         "/permissions manual|assisted|allow-all", " ",
         "sets a session-specific override. Managed settings can restrict modes or set a different starting mode without changing this saved preference."],
-      translated: ["选择新本地会话何时在运行工具前询问。会话启动后，", " ",
-        "/permissions manual|assisted|allow-all", " ", "可为该会话单独设置。托管设置可能限制可用模式或指定其他初始模式，而不会更改此保存的偏好。"] },
+      translated: [settingsText("Choose when new local sessions ask before running tools. Once a session has started,",
+        "选择新本地会话何时在运行工具前询问。会话启动后，"), " ",
+        "/permissions manual|assisted|allow-all", " ",
+        settingsText("sets a session-specific override. Managed settings can restrict modes or set a different starting mode without changing this saved preference.",
+          "可为该会话单独设置。托管设置可能限制可用模式或指定其他初始模式，而不会更改此保存的偏好。")] },
     { section: "sessions-commit-attribution", tag: "P", parents: ["SPAN", "CODE", "SPAN", "SPAN"],
       original: ["Include a ", "Co-authored-by", " ", "trailer in commit messages written by Copilot."],
-      translated: ["在 Copilot 编写的提交消息中包含 ", "Co-authored-by", " ", "署名。"] },
+      translated: [settingsText("Include a ", "在 Copilot 编写的提交消息中包含 "), "Co-authored-by", " ",
+        options.settingsDictionary?.["trailer in commit messages written by Copilot."] ?? "署名。"] },
     { section: "sessions-branch-prefix", tag: "P", parents: ["SPAN", "SPAN", "CODE", "SPAN", "SPAN"],
       original: ["Prefix added to generated branch names. Use", " ", "%username%", " ", "for your GitHub login."],
-      translated: ["添加到生成分支名称的前缀。使用", " ", "%username%", " ", "表示你的 GitHub 登录名。"] },
+      translated: [settingsText("Prefix added to generated branch names. Use", "添加到生成分支名称的前缀。使用"), " ",
+        "%username%", " ", settingsText("for your GitHub login.", "表示你的 GitHub 登录名。")] },
     { section: "sessions-worktree-location", tag: "P",
       parents: ["SPAN", "SPAN", 'BUTTON > SPAN[data-component="content"] > SPAN[data-component="label"]', "SPAN"],
       original: ["Store new worktrees under the", " ", "global storage location", "."],
-      translated: ["将新工作树存储在", " ", "全局存储位置", "下。"] },
+      translated: [settingsText("Store new worktrees under the", "将新工作树存储在"), " ",
+        settingsText("global storage location", "全局存储位置"), settingsText(".", "下。")] },
     { section: "themes-palette", tag: "P", parents: ["P", "BUTTON", "P"],
       original: ["Configure additional options in ", "Accessibility", "."],
-      translated: ["在", "辅助功能", "中配置更多选项。"] },
+      translated: [settingsText("Configure additional options in ", "在"),
+        settingsText("Accessibility", "辅助功能"), settingsText(".", "中配置更多选项。")] },
     { section: "accessibility-keyboard-shortcuts-toggle", tag: "H3", parents: ["H3", "H3", "KBD", "KBD", "SPAN"],
       original: ["Cycle agent modes with", " ", "⇧", "⇥", "Shift + Tab"],
-      translated: ["使用", " ", "⇧", "⇥", "Shift + Tab 循环切换代理模式"] }
+      translated: [settingsText("Cycle agent modes with", "使用"), " ", "⇧", "⇥",
+        settingsText("Shift + Tab", "Shift + Tab 循环切换代理模式")] }
   ];
   const policySummaryLinePatterns = new Map([
     [2, splitPatterns.find(pattern => pattern.section === "project-sandbox-policy" &&
@@ -2083,7 +2097,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
         element.parentElement?.matches('li[role="presentation"]') &&
         element.parentElement.parentElement?.parentElement?.parentElement?.matches("nav") &&
         element.parentElement.parentElement.parentElement.parentElement.parentElement?.matches("[data-settings-content-root]") &&
-        [ "Repositories", dictionary.Repositories ].includes(element.textContent.trim())) return true;
+        ["Repositories", settingsText("Repositories")].includes(element.textContent.trim())) return true;
     const item = element.closest("nav li[id]");
     if (!item || !dialog.contains(item)) return false;
     const id = item.id.split("-option-")[1];
@@ -2115,7 +2129,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
         !list?.matches("ul") || list.children.length !== 4 ||
         ![...list.children].every(node => node.matches("li")) || container.children.length !== 2 ||
         container.lastElementChild !== list || !container.firstElementChild.matches("h3") ||
-        !["Configured policy summary", dictionary["Configured policy summary"]]
+        !["Configured policy summary", settingsText("Configured policy summary")]
           .includes(container.firstElementChild.textContent.trim())) return null;
     return [...list.children].indexOf(item);
   }
@@ -2237,10 +2251,10 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     const slot = policySummarySlot(node);
     if (!slot) return false;
     const translations = {
-      0: ["Additional folders: ", "其他文件夹："],
-      2: [" read/write,", " 可读写，"],
-      5: [" read-only,", " 只读，"],
-      8: [" denied", " 禁止访问"]
+      0: ["Additional folders: ", settingsText("Additional folders:", "其他文件夹：")],
+      2: [" read/write,", ` ${settingsText("read/write", "可读写")}，`],
+      5: [" read-only,", ` ${settingsText("read-only", "只读")}，`],
+      8: [" denied", ` ${settingsText("denied", "禁止访问")}`]
     };
     const pair = translations[slot.index];
     if (!pair) return true;
@@ -2306,8 +2320,8 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     const children = breadcrumb && [...breadcrumb.children];
     if (children?.length !== 3 || !children[0].matches("button") ||
         !children[1].matches("span") || !children[2].matches("h1") ||
-        !["Accessibility", dictionary.Accessibility].includes(visibleMenuLabel(children[0])) ||
-        !["Color filters", dictionary["Color filters"]].includes(visibleMenuLabel(children[2]))) return null;
+        !["Accessibility", settingsText("Accessibility")].includes(visibleMenuLabel(children[0])) ||
+        !["Color filters", settingsText("Color filters")].includes(visibleMenuLabel(children[2]))) return null;
     const scroll = [...dialog.querySelectorAll('section[data-settings-scroll="true"][aria-label="Accessibility"]')]
       .find(section => section.querySelector('button[role="combobox"][aria-haspopup="listbox"][id]'));
     if (!scroll) return null;
@@ -2316,7 +2330,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       const content = header.firstElementChild;
       return content?.children.length >= 2 &&
         content.children[0].matches("h2") && content.children[1].matches("p") &&
-        [title, dictionary[title]].includes(content.children[0].textContent.trim());
+        [title, settingsText(title)].includes(content.children[0].textContent.trim());
     });
     const filterHeader = headerFor("Color filter");
     const modeHeader = headerFor("Mode");
@@ -2346,7 +2360,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     const heading = wrapper?.firstElementChild;
     if (!container?.matches("div") || container.children.length !== 1 || container.firstElementChild !== frame ||
         wrapper?.children.length !== 2 || wrapper.lastElementChild !== container ||
-        !heading?.matches("h2") || !["Preview", dictionary.Preview].includes(heading.textContent.trim())) return null;
+        !heading?.matches("h2") || !["Preview", settingsText("Preview")].includes(heading.textContent.trim())) return null;
     return frame;
   }
 
@@ -2374,7 +2388,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       if (item.children.length !== 1 || !wrapper?.matches("span") || wrapper.children.length !== 1 ||
           !label?.matches("span") || label.childElementCount || label.childNodes.length !== 1 ||
           label.firstChild.nodeType !== 3 ||
-          ![expected[index], dictionary[expected[index]]].includes(label.firstChild.nodeValue.trim())) return null;
+          ![expected[index], settingsText(expected[index])].includes(label.firstChild.nodeValue.trim())) return null;
       labels.set(label, expected[index]);
     }
     return { list, labels };
@@ -2434,7 +2448,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
 
   function isColorPreviewText(element, text) {
     const original = colorPreviewLabels.get(element);
-    return !!original && [original, dictionary[original]].includes(text);
+    return !!original && [original, settingsText(original)].includes(text);
   }
 
   function isColorFilterText(element, text) {
@@ -2443,28 +2457,28 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     if (surface.breadcrumb.contains(element)) {
       const crumb = element.closest("button,h1");
       if (!crumb || crumb.parentElement !== surface.breadcrumb) return false;
-      return ["Accessibility", "Color filters"].some(value => [value, dictionary[value]].includes(text));
+      return ["Accessibility", "Color filters"].some(value => [value, settingsText(value)].includes(text));
     }
     if (!surface.scroll.contains(element)) return false;
     if (surface.trigger.contains(element)) {
       return ["No adjustment", "Red color blind (Protanopia)", "Green color blind (Deuteranopia)",
-        "Blue-yellow color blind (Tritanopia)"].some(value => [value, dictionary[value]].includes(text));
+        "Blue-yellow color blind (Tritanopia)"].some(value => [value, settingsText(value)].includes(text));
     }
     if (surface.group.contains(element)) {
       const radio = element.closest('button[role="radio"][data-value]');
       const label = { system: "System", light: "Light", dark: "Dark" }[radio?.getAttribute("data-value")];
-      return !!radio?.contains(element) && [label, dictionary[label]].includes(text);
+      return !!radio?.contains(element) && [label, settingsText(label)].includes(text);
     }
     const block = element.closest("h2,p");
     if (block?.matches("h2") && surface.scroll.contains(block)) {
       return ["Color filter", "High contrast", "Mode", "Palette", "Preview"]
-        .some(value => [value, dictionary[value]].includes(text));
+        .some(value => [value, settingsText(value)].includes(text));
     }
     const header = block?.closest("[data-settings-header]");
     if (!block || !header || !surface.scroll.contains(header)) return false;
     return ["Makes colors easier to distinguish with color blindness.",
       "Strengthen text, borders, and controls.", "Light or dark appearance."]
-      .some(value => [value, dictionary[value]].includes(text));
+      .some(value => [value, settingsText(value)].includes(text));
   }
 
   function shortcutCountNodes(element) {
@@ -2474,9 +2488,9 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
         !dialog?.contains(section) || span.childNodes.length !== 5) return null;
     const nodes = [...span.childNodes];
     if (nodes.some(node => node.nodeType !== 3) || nodes[1].nodeValue !== " " ||
-        !["action", "actions", "项操作"].includes(nodes[2].nodeValue) ||
+        !["action", "actions", "项操作", settingsText("action"), settingsText("actions")].includes(nodes[2].nodeValue) ||
         ![" ", ""].includes(nodes[3].nodeValue) ||
-        !["without shortcut", "without shortcuts", "未设置快捷键"].includes(nodes[4].nodeValue)) return null;
+        !["without shortcut", "without shortcuts", "未设置快捷键", settingsText("without shortcut")].includes(nodes[4].nodeValue)) return null;
     return nodes;
   }
 
@@ -2502,7 +2516,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       children: [[...node.parentElement.childNodes]],
       parents: staticNodes.map(item => item.parentElement),
       originals,
-      translated: [" ", "项操作", "", "未设置快捷键"]
+      translated: [" ", settingsText("actions", "项操作"), "", settingsText("without shortcut", "未设置快捷键")]
     };
     for (let index = 0; index < staticNodes.length; index++) {
       tracked.set(staticNodes[index], {
@@ -2569,8 +2583,8 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     if (slot.index === 0) {
       const originalPrefix = "Removes ";
       const originalSuffix = " from the sidebar. The repository on your machine stays, but session worktrees are deleted and recovering uncommitted work from them is manual.";
-      const translatedPrefix = dictionary["Removes "];
-      const translatedSuffix = dictionary[originalSuffix];
+      const translatedPrefix = settingsText("Removes ");
+      const translatedSuffix = settingsText(originalSuffix);
       const prefixOwned = textStartsWith(node, originalPrefix) ||
         saved?.kind === "removalSummary" && saved.prefixOwned && textStartsWith(node, translatedPrefix);
       const suffixOwned = textEndsWith(node, originalSuffix) ||
@@ -2602,7 +2616,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       return true;
     }
     const original = "Its sessions, including ones started in Copilot CLI, are permanently deleted with their history. This can't be undone.";
-    const translated = dictionary[original];
+    const translated = settingsText(original);
     if (saved && node.nodeValue === saved.translated) return true;
     if (node.nodeValue !== original) {
       if (saved) tracked.delete(node);
@@ -2628,17 +2642,17 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
           empty.children[0].matches("div") &&
           empty.children[0].querySelector(":scope > svg") &&
           leaves.every(leaf => leaf.matches("div") && leaf.childNodes.length === 1 && leaf.firstChild.nodeType === 3)) {
-        if (element === leaves[0] && ["No repository MCP servers", dictionary["No repository MCP servers"]].includes(text) ||
+        if (element === leaves[0] && ["No repository MCP servers", settingsText("No repository MCP servers")].includes(text) ||
             element === leaves[1] && ["Add servers to .mcp.json or .github/mcp.json, then refresh.",
-              dictionary["Add servers to .mcp.json or .github/mcp.json, then refresh."]].includes(text)) return true;
+              settingsText("Add servers to .mcp.json or .github/mcp.json, then refresh.")].includes(text)) return true;
       }
       const header = [mcp.firstElementChild, mcp.firstElementChild?.firstElementChild]
         .find(node => node?.querySelector(":scope > h2") && node.querySelector(":scope > p"));
       const title = header?.querySelector(":scope > h2");
       const summary = header?.querySelector(":scope > p");
-      if (element === title && ["Repository customizations", dictionary["Repository customizations"]].includes(text) ||
+      if (element === title && ["Repository customizations", settingsText("Repository customizations")].includes(text) ||
           element === summary && ["Folder trust for repository plugins, hooks, and MCP servers.",
-            dictionary["Folder trust for repository plugins, hooks, and MCP servers."]].includes(text)) return true;
+            settingsText("Folder trust for repository plugins, hooks, and MCP servers.")].includes(text)) return true;
 
       const owner = mcp.children[1]?.querySelector(':scope > div[data-settings-row="true"]');
       const rowHeader = owner?.firstElementChild;
@@ -2647,10 +2661,10 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       const refresh = owner?.lastElementChild?.querySelector(
         'button[aria-describedby][data-trigger-disabled] > span[data-component="content"] > span[data-component="label"]'
       );
-      if (element === heading && ["MCP servers", dictionary["MCP servers"]].includes(text) ||
+      if (element === heading && ["MCP servers", settingsText("MCP servers")].includes(text) ||
           element === description && ["Servers defined by this repository in .mcp.json or .github/mcp.json. Refresh reloads repository MCP servers, not plugins.",
-            dictionary["Servers defined by this repository in .mcp.json or .github/mcp.json. Refresh reloads repository MCP servers, not plugins."]].includes(text) ||
-          element === refresh && ["Refresh", dictionary.Refresh].includes(text)) {
+            settingsText("Servers defined by this repository in .mcp.json or .github/mcp.json. Refresh reloads repository MCP servers, not plugins.")].includes(text) ||
+          element === refresh && ["Refresh", settingsText("Refresh")].includes(text)) {
         return owner?.parentElement === mcp.children[1];
       }
     }
@@ -2662,13 +2676,13 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       const heading = header?.querySelector(":scope > h3");
       const description = header?.querySelector(":scope > p");
       const marketplaces = plugins.children[2]?.querySelector(":scope > h4");
-      if (element === heading && ["Plugins", dictionary.Plugins].includes(text) ||
+      if (element === heading && ["Plugins", settingsText("Plugins")].includes(text) ||
           element === description && ["Plugins and marketplaces effective for this repository, including ones inherited from your user settings and organization. Status reflects configuration, not whether a plugin started.",
-            dictionary["Plugins and marketplaces effective for this repository, including ones inherited from your user settings and organization. Status reflects configuration, not whether a plugin started."]].includes(text)) {
+            settingsText("Plugins and marketplaces effective for this repository, including ones inherited from your user settings and organization. Status reflects configuration, not whether a plugin started.")].includes(text)) {
         return row?.matches('div[data-settings-row="true"]');
       }
       if (element === marketplaces && !marketplaces.childElementCount &&
-          ["Marketplaces", dictionary.Marketplaces].includes(text)) return true;
+          ["Marketplaces", settingsText("Marketplaces")].includes(text)) return true;
     }
 
     const legacyPlugins = element.closest('section[data-testid="project-plugins"]');
@@ -2678,9 +2692,9 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     const heading = header?.querySelector(":scope > h3");
     const description = header?.querySelector(":scope > p");
     return owner?.matches('div[data-settings-row="true"]') &&
-      (element === heading && ["Plugins", dictionary.Plugins].includes(text) ||
+      (element === heading && ["Plugins", settingsText("Plugins")].includes(text) ||
         element === description && ["Plugins and marketplaces effective for this repository, including ones inherited from your user settings and organization. Status reflects configuration, not whether a plugin started.",
-          dictionary["Plugins and marketplaces effective for this repository, including ones inherited from your user settings and organization. Status reflects configuration, not whether a plugin started."]].includes(text));
+          settingsText("Plugins and marketplaces effective for this repository, including ones inherited from your user settings and organization. Status reflects configuration, not whether a plugin started.")].includes(text));
   }
 
   function isProjectSettingsText(element, text) {
@@ -2720,8 +2734,8 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     if (id === "project-server-ready-pattern") {
       const slots = projectServerReadySlots(section);
       if (slots && (element === slots.heading &&
-          ["Server ready pattern", dictionary["Server ready pattern"]].includes(text) ||
-          element === slots.label && ["Server ready pattern", dictionary["Server ready pattern"]].includes(text) ||
+          ["Server ready pattern", settingsText("Server ready pattern")].includes(text) ||
+          element === slots.label && ["Server ready pattern", settingsText("Server ready pattern")].includes(text) ||
           element === slots.paragraph)) return true;
     }
     if (id === "project-sandbox-policy") {
@@ -2729,7 +2743,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       const policyFootnote = policyContent?.lastElementChild;
       if (element === policyFootnote &&
           ["Runtime and managed constraints may further restrict the effective policy. Changes apply to new sessions and after a session restarts; they do not change a currently running session.",
-            dictionary["Runtime and managed constraints may further restrict the effective policy. Changes apply to new sessions and after a session restarts; they do not change a currently running session."]].includes(text)) return true;
+            settingsText("Runtime and managed constraints may further restrict the effective policy. Changes apply to new sessions and after a session restarts; they do not change a currently running session.")].includes(text)) return true;
       const row = element.closest('[data-settings-row="true"][data-subsetting-id="sandbox-new-sessions"]');
       if (row && section.contains(row) && block?.matches("h3,p")) return true;
       if (text === "Configured policy summary" && element.matches("h3") &&
@@ -2751,30 +2765,30 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
         };
         const description = descriptions[policyRow.id];
         if (element === policyRow.heading &&
-            [policyRow.title, dictionary[policyRow.title]].includes(text)) return true;
+            [policyRow.title, settingsText(policyRow.title)].includes(text)) return true;
         if (element === policyRow.description && description &&
-            [description, dictionary[description]].includes(text)) return true;
+            [description, settingsText(description)].includes(text)) return true;
         if (policyRow.folderOrder !== undefined) {
           const folderGroup = sandboxFolderGroup(element);
           if (folderGroup && element === folderGroup.empty &&
-              ["No additional folders.", dictionary["No additional folders."]].includes(text)) return true;
+              ["No additional folders.", settingsText("No additional folders.")].includes(text)) return true;
           if (element.firstChild === policyRow.label &&
-              ["Add folder", dictionary["Add folder"]].includes(text)) return true;
+              ["Add folder", settingsText("Add folder")].includes(text)) return true;
         }
       } else {
         const folderGroup = sandboxFolderGroup(element);
         if (folderGroup && element === folderGroup.empty &&
-            ["No additional folders.", dictionary["No additional folders."]].includes(text)) return true;
+            ["No additional folders.", settingsText("No additional folders.")].includes(text)) return true;
       }
     }
     if (id === "project-github-account") {
       const header = section.firstElementChild?.firstElementChild;
       return header?.contains(element) && (
         element === header.querySelector("h2") &&
-        ["GitHub Account", dictionary["GitHub Account"]].includes(text) ||
+        ["GitHub Account", settingsText("GitHub Account")].includes(text) ||
         element === header.querySelector("p") &&
         ["Account this repository bills to and uses for API calls and agent tools.",
-          dictionary["Account this repository bills to and uses for API calls and agent tools."]].includes(text)
+          settingsText("Account this repository bills to and uses for API calls and agent tools.")].includes(text)
       );
     }
     if (id === "project-scripts") {
@@ -2785,19 +2799,19 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       const addScript = content?.lastElementChild?.querySelector(
         'button > span[data-component="content"] > span[data-component="label"]'
       );
-      if (element === heading && ["Scripts", dictionary.Scripts].includes(text) ||
+      if (element === heading && ["Scripts", settingsText("Scripts")].includes(text) ||
           element === description && ["Commands that run during workspace lifecycle events.",
-            dictionary["Commands that run during workspace lifecycle events."]].includes(text)) return true;
+            settingsText("Commands that run during workspace lifecycle events.")].includes(text)) return true;
       return element === addScript && addScript?.firstChild?.nodeType === 3 &&
-        ["Add script", dictionary["Add script"]].includes(text);
+        ["Add script", settingsText("Add script")].includes(text);
     }
     if (id === "project-sparse-checkout") {
       const header = section.children[0]?.firstElementChild;
       const title = header?.querySelector(":scope > h2");
       const description = header?.querySelector(":scope > p");
-      if (element === title && ["Worktree sparse-checkout", dictionary["Worktree sparse-checkout"]].includes(text) ||
+      if (element === title && ["Worktree sparse-checkout", settingsText("Worktree sparse-checkout")].includes(text) ||
           element === description && ["Limit which directories are checked out in new session worktrees (requires git 2.27+).",
-            dictionary["Limit which directories are checked out in new session worktrees (requires git 2.27+)."]].includes(text)) return true;
+            settingsText("Limit which directories are checked out in new session worktrees (requires git 2.27+).")].includes(text)) return true;
       const group = section.children[1]?.querySelector(':scope > [role="radiogroup"]');
       if (group?.children.length === 4) {
         for (const [index, label] of [[0, "Exclude"], [2, "Include only"]]) {
@@ -2806,33 +2820,33 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
           const buttonLabel = button?.querySelector(":scope > span > span");
           const descriptionId = button?.getAttribute("aria-describedby");
           if (element === buttonLabel && described?.matches("span") && described.id === descriptionId &&
-              [label, dictionary[label]].includes(text)) return true;
+              [label, settingsText(label)].includes(text)) return true;
           const textByLabel = {
             Exclude: "Check out everything except the listed directories.",
             "Include only": "Check out only the listed directories."
           };
-          if (element === described && [textByLabel[label], dictionary[textByLabel[label]]].includes(text)) return true;
+          if (element === described && [textByLabel[label], settingsText(textByLabel[label])].includes(text)) return true;
         }
       }
       const row = section.children[2]?.firstElementChild;
       const rowTitle = row?.querySelector(":scope > h3");
       const rowDescription = row?.querySelector(":scope > p");
-      if (element === rowTitle && ["Wait for checkout on new sessions", dictionary["Wait for checkout on new sessions"]].includes(text) ||
+      if (element === rowTitle && ["Wait for checkout on new sessions", settingsText("Wait for checkout on new sessions")].includes(text) ||
           element === rowDescription && ["Hold a new session's first turn until its worktree is checked out, so repository configuration, hooks, extensions, canvases, and language-server configuration are available. Setup scripts still run asynchronously. This can be slow on large repositories.",
-            dictionary["Hold a new session's first turn until its worktree is checked out, so repository configuration, hooks, extensions, canvases, and language-server configuration are available. Setup scripts still run asynchronously. This can be slow on large repositories."]].includes(text)) return true;
+            settingsText("Hold a new session's first turn until its worktree is checked out, so repository configuration, hooks, extensions, canvases, and language-server configuration are available. Setup scripts still run asynchronously. This can be slow on large repositories.")].includes(text)) return true;
     }
     if (id === "project-automation") {
       const header = section.firstElementChild;
       const title = header?.querySelector(":scope > h2");
       const description = header?.querySelector(":scope > p");
       const labels = section.lastElementChild?.firstElementChild?.firstElementChild?.querySelectorAll(":scope > p");
-      if (element === title && ["Automation", dictionary.Automation].includes(text) ||
+      if (element === title && ["Automation", settingsText("Automation")].includes(text) ||
           element === description && ["Configure repository-level automation defaults.",
-            dictionary["Configure repository-level automation defaults."]].includes(text)) return true;
+            settingsText("Configure repository-level automation defaults.")].includes(text)) return true;
       return labels?.length === 2 && (
-        element === labels[0] && ["Auto-start issue sessions", dictionary["Auto-start issue sessions"]].includes(text) ||
+        element === labels[0] && ["Auto-start issue sessions", settingsText("Auto-start issue sessions")].includes(text) ||
         element === labels[1] && ["Start a session with issue context automatically.",
-          dictionary["Start a session with issue context automatically." ]].includes(text)
+          settingsText("Start a session with issue context automatically.")].includes(text)
       );
     }
     if (id === "project-removal") {
@@ -2841,8 +2855,8 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       const buttonLabel = content?.querySelector(
         ':scope > button > span[data-component="content"] > span[data-component="label"]'
       );
-      return element === heading && ["Remove repository", dictionary["Remove repository"]].includes(text) ||
-        element === buttonLabel && ["Remove repository", dictionary["Remove repository"]].includes(text);
+      return element === heading && ["Remove repository", settingsText("Remove repository")].includes(text) ||
+        element === buttonLabel && ["Remove repository", settingsText("Remove repository")].includes(text);
     }
     if (element.matches('span[data-switch-state-label="true"]') && ["On", "Off"].includes(text)) return true;
     if (id === "project-branch-update-strategy" && ["Merge commit", "Rebase"].includes(text)) {
@@ -2871,7 +2885,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       const id = item?.getAttribute("data-subsetting-id");
       if (Object.hasOwn(activityLabels, id) && list.matches("ul[role=list]") &&
           heading && section.contains(heading) &&
-          ["Session activity announcements", dictionary["Session activity announcements"]].includes(visibleMenuLabel(heading))) {
+          ["Session activity announcements", settingsText("Session activity announcements")].includes(visibleMenuLabel(heading))) {
         if (element.parentElement === item && element.matches("div") && text === activityLabels[id]) return true;
         if (["On", "Off"].includes(text) && element.closest("button[role=switch],[data-switch-state-label]")) return true;
       }
@@ -2912,7 +2926,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
           group.closest("[data-settings-header=true]") &&
           (id !== "themes-mode" || heading.hasAttribute("data-section-heading")) &&
           (id !== "themes-terminal" || group.closest('[data-subsetting-id="mode"]')) &&
-          [title, dictionary[title]].includes(visibleMenuLabel(heading))) return true;
+          [title, settingsText(title)].includes(visibleMenuLabel(heading))) return true;
       const control = element.closest('button,[role="radio"],[role="tab"],[role="option"]');
       const row = element.closest("[data-settings-row]");
       if (control && row && row.contains(control) && section.contains(row)) return true;
@@ -2953,13 +2967,13 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
         const title = header?.querySelector(":scope > h3");
         const titleText = title?.textContent.trim();
         const staticTitles = ["App instructions", "File-backed instructions"];
-        if (title && staticTitles.some(value => titleText === value || titleText === dictionary[value]) &&
+        if (title && staticTitles.some(value => titleText === value || titleText === settingsText(value)) &&
             (text === title || (text.tagName === "P" && text.previousElementSibling === title))) return true;
         const owner = header?.parentElement;
         const ownerTitle = owner?.querySelector(":scope > h3");
         const ownerText = ownerTitle?.textContent.trim();
         if (text.tagName === "P" && header?.children.length === 1 && header.firstElementChild === text &&
-            ownerTitle && (ownerText === "File-backed instructions" || ownerText === dictionary["File-backed instructions"]) &&
+            ownerTitle && (ownerText === "File-backed instructions" || ownerText === settingsText("File-backed instructions")) &&
             owner?.children[2] === header) return true;
       }
       return section.querySelector("h2")?.parentElement === text.parentElement;
@@ -2977,7 +2991,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     const element = node.parentElement;
     if (text === "Preview" &&
         element.matches('li[id$="-option-computer-use"] > button > div[data-trailing-visual] > span')) {
-      return "预览";
+      return dialog?.contains(element) ? settingsText("Preview", "预览") : "预览";
     }
     if (text === "Plan" && (element.closest('[data-testid="customize-category-filter"]') || element.id === "browse-integrations-heading")) {
       return "规划";
@@ -3368,7 +3382,9 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
       if (validGroup(prior.group)) return;
       restore(node, prior);
     }
-    if (!inDialog && !prior && !options.measure &&
+    const popupOwner = !inDialog ? ownedPopup(node.parentElement) : null;
+    const settingsPopup = ["settings", "settingsColorFilter", "settingsAccountActions"].includes(popupOwner?.kind);
+    if (!inDialog && !settingsPopup && !prior && !options.measure &&
         !Object.hasOwn(dictionary, trimmed) &&
         !Object.hasOwn(modeTitles, trimmed) &&
         !Object.hasOwn(permissionTitles, trimmed)) {
@@ -3384,7 +3400,7 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     if (saved) tracked.delete(node);
     if (inDialog && translateSplitParagraph(node)) return;
     const parts = /^(\s*)(.*?)(\s*)$/s.exec(raw);
-    const owner = ownedPopup(node.parentElement);
+    const owner = popupOwner || ownedPopup(node.parentElement);
     const modeTitle = parts && Object.hasOwn(modeTitles, parts[2]) &&
       (owner?.kind === "composerMode" || composerMenuKind(node.parentElement) === "composerMode")
       ? modeTitles[parts[2]] : null;
@@ -3394,17 +3410,19 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     const permissionTitle = parts && (owner?.kind === "composerPermissions" || selectedPermission) &&
       Object.hasOwn(permissionTitles, parts[2]) ? permissionTitles[parts[2]] : null;
     const special = parts && specialTranslation(node, parts[2]);
-    const value = modeTitle || permissionTitle || special || (parts && (Object.hasOwn(dictionary, parts[2])
-      ? dictionary[parts[2]] : null));
+    const activeDictionary = inDialog || settingsPopup ? settingsDictionary : dictionary;
+    const value = modeTitle || permissionTitle || special || (parts && (Object.hasOwn(activeDictionary, parts[2])
+      ? activeDictionary[parts[2]] : inDialog || settingsPopup ? dictionary[parts[2]] : null));
     if (!value || value === parts[2]) {
-      if (options.measure && parts?.[2] && !Object.hasOwn(dictionary, parts[2]) && !unmatched.has(node)) {
+      if (options.measure && parts?.[2] && !Object.hasOwn(activeDictionary, parts[2]) &&
+          !Object.hasOwn(dictionary, parts[2]) && !unmatched.has(node)) {
         unmatched.add(node);
         stats.unmatchedFixedNodes++;
       }
       return;
     }
     const accountFragment = inDialog && node.parentElement.matches("p") && accountFixedSlot(node.parentElement)?.includes(parts[2]);
-    const translated = (accountFragment && /^[，。！？；：]/u.test(value) ? "" : parts[1]) + value + parts[3];
+    const translated = (accountFragment && /^[，。！？；：,.;:!?…—–]/u.test(value) ? "" : parts[1]) + value + parts[3];
     tracked.set(node, { original: node.nodeValue, translated });
     node.nodeValue = translated;
   }
@@ -3486,10 +3504,12 @@ export function startSettingsTranslation(document, dictionary, options = {}) {
     if (prior && current === prior.translated) return;
     attributes.get(element)?.delete(name);
     if (!attributes.get(element)?.size) attributes.delete(element);
-    if (!Object.hasOwn(dictionary, current) || dictionary[current] === current) return;
+    const activeDictionary = settingsField ? settingsDictionary : dictionary;
+    const translation = activeDictionary[current] ?? (settingsField ? dictionary[current] : undefined);
+    if (!translation || translation === current) return;
     if (!attributes.has(element)) attributes.set(element, new Map());
-    attributes.get(element).set(name, { original: current, translated: dictionary[current] });
-    element.setAttribute(name, dictionary[current]);
+    attributes.get(element).set(name, { original: current, translated: translation });
+    element.setAttribute(name, translation);
   }
 
   function scan(node, kind) {

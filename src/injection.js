@@ -1,4 +1,5 @@
 import { dictionary } from "./dictionary.js";
+import { russianSettingsDictionary } from "./dictionary.ru.js";
 import { startSettingsTranslation } from "./overlay.js";
 
 let cachedDefaultSource = null;
@@ -23,7 +24,9 @@ export function injectionSource({ measure = false } = {}) {
       if (state.stopped || state.instance || !document.getElementById("portal-root")) return;
       state.observer?.disconnect();
       clearTimeout(this.timer);
-      state.instance = (${startSettingsTranslation.toString()})(document, ${JSON.stringify(dictionary)}, { measure: state.measure });
+      state.instance = (${startSettingsTranslation.toString()})(document, ${JSON.stringify(dictionary)}, {
+        measure: state.measure, settingsDictionary: ${JSON.stringify(russianSettingsDictionary)}
+      });
     };
     const ready = () => {
       start();
