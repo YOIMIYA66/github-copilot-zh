@@ -23,6 +23,8 @@ Zero machine translation, zero external APIs, zero production npm dependencies, 
 > [!IMPORTANT]
 > **Source Preview**: The overlay has been partially verified in a running app, but the normal launcher has not been tested end to end and coverage is incomplete. The development target is **GitHub Copilot desktop 1.4.2** on Windows with WebView2 (not a full compatibility claim; the app, DOM, and debug interface may change without notice).
 
+> **Russian Settings preview**: The existing supported Settings surface can use hand-written Russian translations; other supported UI remains Chinese. Chat content, code, tool output, model names, and dynamic or user-provided data remain outside the translation scope. This has not been validated against Copilot Desktop 1.8.0.
+
 ---
 
 <table>

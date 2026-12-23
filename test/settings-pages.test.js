@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { dictionary } from "../src/dictionary.js";
+import { russianSettingsDictionary } from "../src/dictionary.ru.js";
 import { startSettingsTranslation } from "../src/overlay.js";
 
 async function waitFor(predicate) {
@@ -1084,5 +1085,31 @@ test("newly activated settings panes are translated and restored when hidden", a
   pane.setAttribute("aria-label", "Voice dictation");
   await waitFor(() => title.textContent === "转录模型");
   overlay.stop();
+  dom.window.close();
+});
+
+test("Russian translations stay inside the existing Settings scope and restore original content", async () => {
+  const { dom, document } = fixture();
+  const outsideText = document.createElement("p");
+  outsideText.textContent = "System";
+  document.querySelector("main").append(outsideText);
+  const overlay = startSettingsTranslation(document, dictionary, {
+    settingsDictionary: russianSettingsDictionary
+  });
+  const modelTitle = document.querySelector('[data-section-id="sessions-default-model"] h2');
+  const themeOptions = [...document.querySelectorAll('[data-section-id="themes-mode"] [data-settings-row] [role="radio"]')];
+  await waitFor(() => modelTitle.textContent === "Модель по умолчанию для новых сеансов" &&
+    themeOptions[0].textContent === "Системная");
+  assert.equal(document.querySelector('[data-section-id="sessions-default-model"] p').textContent,
+    "Выбрать, будут ли новые сеансы использовать последнюю выбранную в любом сеансе модель или предпочитаемую модель.");
+  assert.deepEqual(themeOptions.map(node => node.textContent), ["Системная", "Светлая", "Темная"]);
+  assert.equal(outsideText.textContent, "System");
+  assert.equal(document.querySelector("main").firstChild.textContent, "Thinking");
+  assert.equal(document.querySelector('[data-section-id="sessions-instructions"] textarea').value, "App instructions");
+  assert.equal(document.querySelector('[data-section-id="sessions-branch-prefix"] input').value, "fictional-user");
+  overlay.stop();
+  assert.equal(modelTitle.textContent, "Default model for new sessions");
+  assert.deepEqual(themeOptions.map(node => node.textContent), ["System", "Light", "Dark"]);
+  assert.equal(outsideText.textContent, "System");
   dom.window.close();
 });
